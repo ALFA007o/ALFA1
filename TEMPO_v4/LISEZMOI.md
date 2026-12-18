@@ -3,15 +3,25 @@
 Un seul module, `mTEMPO.bas`, remplace tout le code de TEMPOv3 (ThisWorkbook, Feuil2, Feuil8, Feuil10).
 Mêmes boutons, mêmes noms de macros, mêmes feuilles et colonnes. Le Guide d'utilisation reste valable.
 
-## Installation (2 minutes)
+## Installation
 
-1. **Copie de sauvegarde** de `TEMPOv3.xlsm`.
+**Option 1 : fichier prêt (`TEMPOv4.xlsm`)**
+
+1. Ouvrir `TEMPOv4.xlsm`, activer les macros.
+2. `Alt+F11` > Débogage > Compiler VBAProject : doit passer sans erreur. Enregistrer.
+
+Déjà fait dans ce fichier : nouveau code dans le module `mTEMPO`, ancien code retiré, 9 boutons rebranchés,
+recalcul complet forcé désactivé, 1 392 MFC mortes de Ops annulées supprimées, ligne fantôme 1 046 759 supprimée.
+Données, formules et mises en page : inchangées.
+
+**Option 2 : sur ton propre TEMPOv3 (si tu l'as modifié depuis)**
+
+1. Copie de sauvegarde.
 2. `Alt+F11` > Fichier > Importer un fichier > `mTEMPO.bas`.
-3. `Alt+F8` > `Installer_TEMPO_v4` > Exécuter.
-   - Rebranche les 9 boutons sur `mTEMPO`.
-   - Vide l'ancien code si Excel autorise l'accès au projet VBA. Sinon, ouvre ThisWorkbook, Feuil2 (BASE CENTRALE), Feuil8 (NIVEAU INDUS) et Feuil10 (Analyse BOST) dans l'éditeur, `Ctrl+A`, `Suppr`.
-4. `Alt+F8` > `Optimiser_Classeur` (une seule fois), puis **Enregistrer**.
-5. Débogage > Compiler VBAProject : doit passer sans erreur.
+3. `Alt+F8` > `Installer_TEMPO_v4` : rebranche les boutons et vide l'ancien code si Excel l'autorise
+   (sinon : vider à la main ThisWorkbook, Feuil2, Feuil8, Feuil10).
+4. `Alt+F8` > `Optimiser_Classeur`, puis Enregistrer.
+5. Débogage > Compiler VBAProject.
 
 ## Ce qui change
 
@@ -57,7 +67,7 @@ Mêmes boutons, mêmes noms de macros, mêmes feuilles et colonnes. Le Guide d'u
 
 ## Points à vérifier au premier lancement
 
-Ce code n'a pas pu être exécuté dans Excel, seulement relu et contrôlé statiquement (blocs, variables, noms en conflit).
+Ni le code ni le fichier n'ont pu être ouverts dans Excel ici. Le fichier a été validé par LibreOffice et oletools (lecture des 17 modules, source identique octet par octet), le code par relecture et contrôle statique.
 
 1. Compiler (étape 5 ci-dessus).
 2. Sur une copie : `Calcul_Complet_Rapide` puis comparer BASE CENTRALE J:N et DASHBOARD E avec la v3. Les résultats doivent être identiques.
